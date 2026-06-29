@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pour nos deux enfants — concepts de tatouage</title>
+<style>
+  :root{
+    --bg:#0a0e1a;
+    --bg2:#111733;
+    --ink:#eef1f7;
+    --muted:#9aa3bd;
+    --line:#232c4d;
+    --card:#0f1530;
+    --fire:#f3c98b;      /* Fils — Bélier / Feu */
+    --fire-deep:#e08a3c;
+    --water:#7fd9d4;     /* Fille — Poissons / Eau */
+    --water-deep:#4aa6b8;
+    --gold:#d9c08a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(243,201,139,.10), transparent 60%),
+      radial-gradient(1100px 700px at 10% 10%, rgba(127,217,212,.10), transparent 55%),
+      linear-gradient(180deg, var(--bg), var(--bg2) 60%, #070a14);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* discreet starfield */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 20%, #cfe, transparent),
+      radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 60%, #fed, transparent),
+      radial-gradient(1px 1px at 55% 45%, #fff, transparent),
+      radial-gradient(1px 1px at 12% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 88%, #cdf, transparent);
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px 80px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;font-weight:600;letter-spacing:.2px}
+  a{color:var(--water)}
+  .serif{font-family:Georgia,"Iowan Old Style",serif}
+
+  /* HERO */
+  header{text-align:center;padding:78px 0 26px}
+  .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
+  header h1{font-size:clamp(2rem,5vw,3.2rem);margin:.35em 0 .15em;
+    background:linear-gradient(90deg,var(--fire),#fff 45%,var(--water));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:680px;margin:.4em auto 0;color:var(--muted);font-size:1.06rem}
+  .seam-mark{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 4px;color:var(--gold)}
+  .seam-mark .glyph{font-size:1.6rem}
+  .seam-mark .bar{height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* CHILD CARDS */
+  .kids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:38px 0 8px}
+  @media(max-width:680px){.kids{grid-template-columns:1fr}}
+  .kid{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+  .kid.fils{box-shadow:inset 0 0 0 1px rgba(243,201,139,.12)}
+  .kid.fille{box-shadow:inset 0 0 0 1px rgba(127,217,212,.12)}
+  .kid .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .kid .sign{font-size:1.9rem;line-height:1}
+  .kid.fils .sign{color:var(--fire)} .kid.fille .sign{color:var(--water)}
+  .kid h3{margin:0;font-size:1.18rem}
+  .kid .sub{color:var(--muted);font-size:.84rem}
+  .kid dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:.92rem}
+  .kid dt{color:var(--muted)} .kid dd{margin:0}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pill{font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .fils .pill.elem{color:var(--fire);border-color:rgba(243,201,139,.4)}
+  .fille .pill.elem{color:var(--water);border-color:rgba(127,217,212,.4)}
+
+  /* NARRATIVE */
+  .story{margin:34px 0;padding:26px 28px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(217,192,138,.06),transparent)}
+  .story h2{margin:0 0 .4em;font-size:1.5rem}
+  .story p{margin:.5em 0;color:#d7dcec}
+  .story .big{font-size:1.12rem;color:#fff}
+  .underline-fire{color:var(--fire);font-weight:600}
+  .underline-water{color:var(--water);font-weight:600}
+
+  /* GALLERY */
+  .section-title{display:flex;align-items:baseline;gap:14px;margin:54px 0 6px}
+  .section-title h2{font-size:1.6rem;margin:0}
+  .section-title .hint{color:var(--muted);font-size:.9rem}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin:6px 0 18px}
+  .legend b{font-weight:600}
+  .badge{display:inline-block;font-size:.7rem;letter-spacing:.04em;border-radius:999px;padding:3px 9px;border:1px solid}
+  .badge.intime{color:#bfe; border-color:rgba(127,217,212,.45); background:rgba(127,217,212,.07)}
+  .badge.visible{color:#fde; border-color:rgba(243,201,139,.4); background:rgba(243,201,139,.06)}
+  .badge.reco{color:#0a0e1a;background:var(--gold);border-color:var(--gold);font-weight:700}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .concept{position:relative;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);
+    transition:transform .15s ease, border-color .15s ease}
+  .concept:hover{transform:translateY(-3px);border-color:#3a4a78}
+  .concept .num{position:absolute;top:16px;right:18px;font-family:Georgia,serif;font-size:2.4rem;color:rgba(255,255,255,.06);line-height:1}
+  .concept .ico{width:58px;height:58px;margin-bottom:10px}
+  .concept h3{margin:.1em 0 .1em;font-size:1.22rem}
+  .concept .badges{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+  .concept p{margin:.45em 0;font-size:.93rem;color:#d3d9ec}
+  .concept .meta{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:.84rem;color:var(--muted)}
+  .concept .meta b{color:#cfd6ea;font-weight:600}
+  .concept .who{display:flex;gap:10px;margin:.4em 0;font-size:.88rem}
+  .concept .who .c{flex:1;border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+  .who .c.f{box-shadow:inset 2px 0 0 var(--fire)} .who .c.e{box-shadow:inset 2px 0 0 var(--water)}
+  .who .c small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.03em}
+
+  /* RECO CALLOUT */
+  .reco{margin:30px 0;padding:24px 26px;border-radius:18px;border:1px solid rgba(217,192,138,.4);
+    background:linear-gradient(180deg,rgba(217,192,138,.10),transparent)}
+  .reco h2{margin:0 0 .3em;font-size:1.35rem;color:var(--gold)}
+  .reco p{margin:.4em 0;color:#e7ebf6}
+
+  /* BRIEF */
+  .brief{margin:48px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .brief .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+  .brief .bar b{font-family:Georgia,serif;font-size:1.05rem}
+  .brief pre{margin:0;padding:20px 22px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;color:#dfe5f4;line-height:1.65}
+  .copybtn{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:7px 14px;font-size:.82rem}
+  .copybtn:hover{border-color:var(--water);color:var(--water)}
+
+  footer{margin-top:60px;text-align:center;color:var(--muted);font-size:.86rem}
+  footer .dates{color:#cfd6ea;font-size:.95rem;margin-bottom:6px}
+  .heart{color:var(--fire)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Un projet à deux mains</div>
+    <h1>Pour nos deux enfants</h1>
+    <p class="lede">Le même motif, gravé chacun dans le style de notre propre tatoueur.
+    Un code que nous seuls comprenons — et qui, mis côte à côte, boucle le cercle.</p>
+    <div class="seam-mark" title="La couture du zodiaque : le Bélier ouvre, les Poissons ferment">
+      <span class="bar"></span><span class="glyph">♈</span><span class="glyph">♓</span><span class="bar"></span>
+    </div>
+  </header>
+
+  <!-- LES DEUX ENFANTS -->
+  <section class="kids">
+    <div class="kid fils">
+      <div class="top"><span class="sign">♈</span>
+        <div><h3>Notre fils</h3><div class="sub">07 avril 2023 — un vendredi</div></div></div>
+      <dl>
+        <dt>Signe</dt><dd>Bélier — <em>le 1<sup>er</sup>, celui qui ouvre</em></dd>
+        <dt>Constellation</dt><dd>Bélier (étoile-phare <b>Hamal</b>)</dd>
+        <dt>Fleur du mois</dt><dd>Marguerite (avril) — innocence</dd>
+        <dt>Pierre</dt><dd>Diamant — éclat, blanc</dd>
+        <dt>Planète</dt><dd>Mars</dd>
+      </dl>
+      <div class="tagrow">
+        <span class="pill elem">🔥 Feu</span>
+        <span class="pill">Premier signe</span>
+        <span class="pill">Né un vendredi</span>
+      </div>
+    </div>
+
+    <div class="kid fille">
+      <div class="top"><span class="sign">♓</span>
+        <div><h3>Notre fille</h3><div class="sub">13 mars 2026 — un vendredi</div></div></div>
+      <dl>
+        <dt>Signe</dt><dd>Poissons — <em>le 12<sup>e</sup>, celui qui ferme</em></dd>
+        <dt>Constellation</dt><dd>Poissons (étoile-nœud <b>Alrescha</b>)</dd>
+        <dt>Fleur du mois</dt><dd>Jonquille (mars) — renaissance</dd>
+        <dt>Pierre</dt><dd>Aigue-marine — bleu mer</dd>
+        <dt>Planète</dt><dd>Neptune</dd>
+      </dl>
+      <div class="tagrow">
+        <span class="pill elem">💧 Eau</span>
+        <span class="pill">Dernier signe</span>
+        <span class="pill">Née un vendredi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIT -->
+  <section class="story">
+    <h2>Le fil rouge : boucler le cercle</h2>
+    <p class="big">Notre aîné est <span class="underline-fire">Bélier — le tout premier signe du zodiaque</span>.
+    Notre cadette est <span class="underline-water">Poissons — le tout dernier</span>.</p>
+    <p>Dans la roue astrologique, <b>lui ouvre le cercle, elle le referme.</b> Leurs deux signes
+    encadrent exactement la « couture » du zodiaque — le point précis où la roue s'achève et renaît.
+    Nos deux enfants se tiennent de part et d'autre de ce point de renouvellement&nbsp;: ensemble, ils bouclent le cercle.</p>
+    <p>Et les éléments tombent justes&nbsp;: <span class="underline-fire">🔥 le Feu</span> pour le grand,
+    vif et solaire&nbsp;; <span class="underline-water">💧 l'Eau</span> pour la petite, douce et profonde.
+    Feu et Eau — les deux contraires qui se complètent. Détail tendre&nbsp;: ils sont tous deux nés un vendredi.</p>
+  </section>
+
+  <!-- GALERIE NOUVELLES IDEES -->
+  <div class="section-title">
+    <h2>5 nouvelles pistes — « code intime »</h2>
+    <span class="hint">lisibles comme de l'art abstrait par les autres ; clairs pour nous seuls</span>
+  </div>
+  <div class="legend">
+    <span><span class="badge intime">Code intime</span> sens caché, discret</span>
+    <span><span class="badge visible">Lecture visible</span> se lit comme « famille »</span>
+    <span><span class="badge reco">Reco</span> mon coup de cœur</span>
+  </div>
+
+  <section class="grid">
+
+    <!-- E -->
+    <article class="concept">
+      <div class="num">01</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="url(#gFW)" stroke-width="2" stroke-linecap="round">
+        <defs><linearGradient id="gFW" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3c98b"/><stop offset="1" stop-color="#7fd9d4"/></linearGradient></defs>
+        <path d="M32 6 A26 26 0 1 1 31.9 6" stroke-dasharray="2 7"/>
+        <path d="M40 8 A26 26 0 0 1 56 32" stroke="#f3c98b"/>
+        <path d="M24 8 A26 26 0 0 0 8 32" stroke="#7fd9d4"/>
+        <circle cx="32" cy="5" r="2.4" fill="#d9c08a" stroke="none"/>
+      </svg>
+      <h3>La couture du zodiaque</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Un anneau fin, presque pointillé, ouvert en haut. Au point d'ouverture, deux glyphes
+      dos à dos&nbsp;: <b>♈</b> et <b>♓</b>. C'est le « joint » exact de la roue — là où elle se referme et renaît.</p>
+      <div class="who">
+        <div class="c f">♈ Bélier<small>l'arc qui ouvre</small></div>
+        <div class="c e">♓ Poissons<small>l'arc qui ferme</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> trait unique fin / dotwork / réserve. <br><b>Place&nbsp;:</b> intérieur poignet, avant-bras, cheville.</div>
+    </article>
+
+    <!-- F -->
+    <article class="concept">
+      <div class="num">02</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#d9c08a" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 22 h36 M14 22 v5 M50 22 v5 M22 22 v3 M30 22 v3 M38 22 v3 M46 22 v3"/>
+        <circle cx="20" cy="40" r="2.2" fill="#f3c98b" stroke="none"/>
+        <circle cx="44" cy="46" r="2.2" fill="#7fd9d4" stroke="none"/>
+        <path d="M16 50 h12 M36 54 h12" stroke-width="1"/>
+      </svg>
+      <h3>Coordonnées célestes</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Les coordonnées dans le ciel de leurs deux étoiles, gravées comme un code&nbsp;:
+      l'« adresse » de <b>Hamal</b> (Bélier) et d'<b>Alrescha</b> (Poissons). Personne ne devine —
+      c'est une carte au trésor que nous seuls savons lire.</p>
+      <div class="who">
+        <div class="c f">Hamal<small>≈ 02h07m · +23°28′</small></div>
+        <div class="c e">Alrescha<small>≈ 02h02m · +02°46′</small></div>
+      </div>
+      <div class="meta"><b>Note&nbsp;:</b> coordonnées approximatives, à confirmer avec le tatoueur. <br><b>Place&nbsp;:</b> intérieur bras, clavicule, côtes.</div>
+    </article>
+
+    <!-- G -->
+    <article class="concept">
+      <div class="num">03</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 32 q6 0 8 -10 q3 -12 6 0 q3 14 6 0" stroke="#f3c98b"/>
+        <path d="M32 32 q5 -14 10 0 t10 0 q4 0 6 0" stroke="#7fd9d4"/>
+        <circle cx="32" cy="32" r="2" fill="#d9c08a" stroke="none"/>
+      </svg>
+      <h3>Onde &amp; Étincelle</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Deux tracés qui se rejoignent en une seule ligne&nbsp;: une <b>étincelle vive</b> (le feu du grand)
+      qui se fond dans une <b>onde calme</b> (l'eau de la petite). On dirait un signal, une fréquence.
+      Option&nbsp;: cacher leurs deux initiales en morse dans le tracé.</p>
+      <div class="who">
+        <div class="c f">Étincelle<small>pics nets — Feu</small></div>
+        <div class="c e">Onde<small>courbe douce — Eau</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> fine-line / blackwork / 1 accent couleur. <br><b>Place&nbsp;:</b> avant-bras, poignet, flanc.</div>
+    </article>
+
+    <!-- H -->
+    <article class="concept">
+      <div class="num">04</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M22 14 h10 l6 8 -11 18 -11 -18 z" stroke="#f3c98b"/>
+        <path d="M34 26 h12 l5 8 -11 16 -11 -16 z" stroke="#7fd9d4"/>
+      </svg>
+      <h3>Diamant &amp; Aigue-marine</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Leurs deux pierres de naissance en facettes géométriques imbriquées&nbsp;: un <b>diamant</b> clair
+      (lui) enlacé d'une <b>aigue-marine</b> bleue (elle). Le seul endroit où l'on s'autorise une touche
+      de couleur — sinon ça se lit comme un bijou abstrait.</p>
+      <div class="who">
+        <div class="c f">Diamant<small>blanc / éclat — avril</small></div>
+        <div class="c e">Aigue-marine<small>bleu mer — mars</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> géométrie fine / facettes ombrées. <br><b>Place&nbsp;:</b> avant-bras, dos de main, nuque.</div>
+    </article>
+
+    <!-- I -->
+    <article class="concept">
+      <div class="num">05</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none">
+        <path d="M14 32 a18 18 0 1 1 8 15" stroke="#d9c08a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <text x="25" y="29" font-family="Georgia,serif" font-size="15" fill="#f3c98b">火</text>
+        <text x="32" y="44" font-family="Georgia,serif" font-size="15" fill="#7fd9d4">水</text>
+      </svg>
+      <h3>火 · 水 — un seul geste</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Les deux kanji <b>火 (feu)</b> et <b>水 (eau)</b> posés dans un ensō (cercle au pinceau).
+      Pour les autres&nbsp;: de la calligraphie. Pour nous (et tout fan de Naruto)&nbsp;: les natures de
+      chakra de nos deux enfants. Notre clin d'œil rien qu'à nous.</p>
+      <div class="who">
+        <div class="c f">火 Katon<small>le feu — le grand</small></div>
+        <div class="c e">水 Suiton<small>l'eau — la petite</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> trait de pinceau / sumi-e / blackwork. <br><b>Place&nbsp;:</b> avant-bras, omoplate, mollet.</div>
+    </article>
+
+    <!-- B (rappel) -->
+    <article class="concept">
+      <div class="num">06</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#cfd6ea" stroke-width="1.4">
+        <circle cx="14" cy="20" r="2" fill="#f3c98b" stroke="none"/>
+        <circle cx="24" cy="30" r="1.6" fill="#f3c98b" stroke="none"/>
+        <circle cx="20" cy="44" r="1.6" fill="#f3c98b" stroke="none"/>
+        <path d="M14 20 L24 30 L20 44" stroke="#f3c98b" stroke-width="1"/>
+        <circle cx="44" cy="18" r="2" fill="#7fd9d4" stroke="none"/>
+        <circle cx="52" cy="34" r="1.6" fill="#7fd9d4" stroke="none"/>
+        <circle cx="40" cy="40" r="1.6" fill="#7fd9d4" stroke="none"/>
+        <circle cx="48" cy="48" r="1.6" fill="#7fd9d4" stroke="none"/>
+        <path d="M44 18 L52 34 L48 48 M52 34 L40 40" stroke="#7fd9d4" stroke-width="1"/>
+        <path d="M24 30 L44 18" stroke="#d9c08a" stroke-width=".8" stroke-dasharray="2 3"/>
+      </svg>
+      <h3>Deux constellations, un même ciel</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Leurs deux vraies constellations, telles qu'elles se côtoient dans le ciel, reliées par un fil ténu.
+      Étoile la plus brillante de chacun légèrement grossie. Les dates glissées en minuscules coordonnées.</p>
+      <div class="who">
+        <div class="c f">Bélier<small>α Hamal</small></div>
+        <div class="c e">Poissons<small>α Alrescha</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> dotwork / nébuleuse aquarelle / lignes géo. <br><b>Place&nbsp;:</b> avant-bras, clavicule, côtes.</div>
+    </article>
+
+    <!-- D (rappel) -->
+    <article class="concept">
+      <div class="num">07</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round">
+        <path d="M20 10 c-6 8 4 12 0 20 c-3 6 -10 0 -6 -8" stroke="#f3c98b"/>
+        <path d="M14 44 q8 -8 16 0 t16 0" stroke="#7fd9d4"/>
+        <path d="M14 52 q8 -8 16 0 t16 0" stroke="#7fd9d4" opacity=".6"/>
+      </svg>
+      <h3>Eau &amp; Feu — élémentaire</h3>
+      <div class="badges"><span class="badge intime">Code intime</span></div>
+      <p>Une flamme et une vague entrelacées en un seul geste (ou en yin-yang). Épure maximale,
+      esprit « couple ». Se lit comme une œuvre avant de se lire comme un tatouage d'enfants.</p>
+      <div class="who">
+        <div class="c f">Flamme<small>le grand</small></div>
+        <div class="c e">Vague<small>la petite</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> pinceau unique / couleur / réserve. <br><b>Place&nbsp;:</b> poignet, derrière l'oreille, cheville.</div>
+    </article>
+
+    <!-- A (rappel) -->
+    <article class="concept">
+      <div class="num">08</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 8 A24 24 0 0 1 32 56" stroke="#f3c98b"/>
+        <path d="M32 56 A24 24 0 0 1 32 8" stroke="#7fd9d4" stroke-dasharray="3 4"/>
+        <circle cx="32" cy="8" r="2.2" fill="#d9c08a" stroke="none"/>
+        <circle cx="32" cy="56" r="2.2" fill="#d9c08a" stroke="none"/>
+      </svg>
+      <h3>La Roue qui se referme et renaît</h3>
+      <div class="badges"><span class="badge visible">Lecture visible</span></div>
+      <p>Un anneau d'un seul mouvement&nbsp;: moitié feu (bélier / flamme) virant à l'eau (poissons / vague)
+      au point de jonction. Le cycle éternel — nos enfants comme fermeture et réouverture de la boucle.</p>
+      <div class="who">
+        <div class="c f">Demi-arc feu<small>Bélier</small></div>
+        <div class="c e">Demi-arc eau<small>Poissons</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> ligne fine / lavis / géométrie sacrée. <br><b>Place&nbsp;:</b> avant-bras, bracelet de poignet, biceps.</div>
+    </article>
+
+    <!-- C (rappel) -->
+    <article class="concept">
+      <div class="num">09</div>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round">
+        <circle cx="32" cy="32" r="24" stroke="#d9c08a"/>
+        <path d="M32 8 A12 12 0 0 1 32 32 A12 12 0 0 0 32 56" stroke="#cfd6ea"/>
+        <circle cx="32" cy="20" r="3.4" fill="#f3c98b" stroke="none"/>
+        <circle cx="32" cy="44" r="3.4" fill="#7fd9d4" stroke="none"/>
+      </svg>
+      <h3>Les totems (yin-yang des éléments)</h3>
+      <div class="badges"><span class="badge visible">Lecture visible</span></div>
+      <p>Deux animaux en yin-yang Eau/Feu&nbsp;: un <b>bélier de feu</b> (aura de ki possible) et un
+      <b>koï / petit dragon d'eau</b>. L'option la plus vivante, et la plus geek si on l'assume.</p>
+      <div class="who">
+        <div class="c f">Bélier de feu<small>le grand</small></div>
+        <div class="c e">Koï d'eau<small>la petite</small></div>
+      </div>
+      <div class="meta"><b>Décline&nbsp;:</b> irezumi / neo-trad. <br><b>Place&nbsp;:</b> avant-bras, mollet, épaule.</div>
+    </article>
+
+  </section>
+
+  <!-- RECO -->
+  <section class="reco">
+    <h2>★ Mon coup de cœur, pour un « code intime »</h2>
+    <p><b>Constellations (06)</b> comme base, fusionnées avec les <b>coordonnées célestes (02)</b>&nbsp;:
+    leurs deux constellations reliées d'un fil, et sous chacune, l'« adresse » exacte de son étoile.
+    Aux yeux des autres&nbsp;: une jolie carte du ciel. Pour nous&nbsp;: nos deux enfants, à la place précise
+    où le zodiaque se referme et renaît.</p>
+    <p>Robuste à deux tatoueurs différents (l'un en dotwork, l'autre en lignes), lisible à toute taille,
+    et totalement secret. <b>La couture du zodiaque (01)</b> est l'alternative la plus minimaliste si l'on veut encore plus discret.</p>
+  </section>
+
+  <!-- BRIEF -->
+  <div class="brief">
+    <div class="bar"><b>Brief à remettre au tatoueur</b>
+      <button class="copybtn" onclick="copyBrief()">Copier</button></div>
+    <pre id="briefText">Projet : tatouage de couple, même motif décliné dans deux styles différents
+(chaque artiste libre de son traitement).
+
+Sens : nos deux enfants.
+ • Fils  — Bélier, élément Feu, né le 07/04/2023. Étoile : Hamal. Fleur : marguerite. Pierre : diamant.
+ • Fille — Poissons, élément Eau, née le 13/03/2026. Étoile : Alrescha. Fleur : jonquille. Pierre : aigue-marine.
+
+Symbolique : le Bélier ouvre le zodiaque, les Poissons le ferment.
+Nos deux enfants encadrent la « couture » de la roue — le point où le cercle se referme et renaît.
+Feu + Eau, complémentaires. Tous deux nés un vendredi.
+
+Piste retenue : leurs deux constellations (Bélier + Poissons) reliées par un fil fin,
+avec sous chacune les coordonnées célestes de son étoile (Hamal / Alrescha — à confirmer).
+Dates 07.04.2023 et 13.03.2026 intégrées finement.
+
+Contrainte : chaque tatouage doit être complet seul (les deux enfants présents),
+mais visiblement assorti à celui du/de la partenaire. Esprit « code intime ».</pre>
+  </div>
+
+  <!-- RENDUS NANO BANANA -->
+  <div class="section-title" style="margin-top:54px">
+    <h2>Rendus Nano Banana — Concept 09 (Totems, style DBZ 90s)</h2>
+    <span class="hint">prompts prêts à coller</span>
+  </div>
+  <p style="color:var(--muted);font-size:.92rem;margin:0 0 18px">
+    Yin-yang des éléments façon anime Toei années 90. 🔥 Fils = bélier de feu (aura de ki doré).
+    💧 Fille = dragon d'eau type Shenron. Les deux « points » du yin-yang sont les vraies boules de
+    cristal canoniques : <b>4 étoiles</b> côté feu, <b>7 étoiles</b> côté eau.
+    Modèle <b>Pro</b>, thinking activé, 2K→4K, ratio 1:1.
+  </p>
+
+  <div class="brief">
+    <div class="bar"><b>Variant A — Flash de tatouage (le livrable)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a symmetrical circular tattoo flash design shaped as a yin-yang medallion of the elements, drawn as a matching couple tattoo honoring two children. One curved half is FIRE: a fierce ram with thick spiraling horns, its mane swept into rising flames and a crackling golden energy aura, like a glowing ki battle-aura. The opposite curved half is WATER: a sleek serpentine Eastern water dragon with whiskers and flowing fins, coiling through curling blue water swirls and foam. The ram's fire and the dragon's water flow into one another to complete a perfect circular yin-yang. Two small round orange crystal orbs sit as the yin-yang dots: the orb on the fire side holds four red stars, the orb on the water side holds seven red stars.
+Centered, fully symmetrical, clean isolated motif on a plain warm parchment background with a thin circular border.
+Style: authentic 1990s Toei Animation cel-animated anime look, hand-painted cel shading, thick bold black ink outlines, flat saturated color fills with simple two-tone shadows, slight retro cel-paint texture, dynamic Akira Toriyama-inspired creature design. Fire in saturated golden-orange and amber, water in aquamarine and deep teal, orbs in bright orange. Vintage anime poster color grading, crisp linework suitable as a tattoo stencil reference.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>Variant B — Illustration dynamique (inspiration / poster)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Create a dynamic 1990s Dragon Ball Z-style anime cel illustration of two spirit totems facing each other in mid-clash, forming a circular composition. On the left, a blazing ram charging forward, horns wreathed in roaring golden flames and a vivid Super-Saiyan-like golden ki aura with sparking energy and speed lines. On the right, a long serpentine blue water dragon spiraling upward out of a crashing wave, scales glistening, eyes glowing. Their energies swirl together at the center where two glowing orange crystal orbs float — one with four red stars, one with seven red stars — radiating light.
+Composition: centered, balanced, energetic, sense of motion.
+Style: vintage Toei Animation cel animation, thick black sumi outlines, flat saturated cel colors, hard two-tone shading, glowing energy effects, dramatic backlighting and rim light, retro anime film grain, Toriyama-inspired art direction. Warm fire palette versus cool aquamarine water palette, high contrast, dramatic cinematic energy.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>Variant C — Stencil ligne noire (pour le tatoueur)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a clean black-ink line-art tattoo stencil of a circular yin-yang medallion of the elements. One half is a flaming ram with spiraling horns and a flame-and-energy aura; the other half is a serpentine water dragon coiling through water swirls; the two halves interlock into a perfect yin-yang circle. Two small round orbs serve as the yin-yang dots: one orb engraved with four small stars, the other with seven small stars.
+Pure bold black outlines only, no color, no shading, no fill, crisp uniform line weight, high contrast on a plain white background, centered and fully symmetrical. Style: clean modern tattoo stencil line drawing with a 1990s anime character-design sensibility, confident inked contours suitable for transferring onto skin.</pre>
+  </div>
+
+  <!-- RENDUS NANO BANANA — CONCEPT GAGNANT -->
+  <div class="section-title" style="margin-top:54px">
+    <h2>Rendus Nano Banana — Concept 06+02 (Constellations + Coordonnées)</h2>
+    <span class="hint">la reco « code intime »</span>
+  </div>
+  <p style="color:var(--muted);font-size:.92rem;margin:0 0 14px">
+    Les deux constellations (♈ Bélier · ♓ Poissons) reliées d'un fil fin, avec sous chacune les
+    coordonnées célestes de son étoile-phare. Lecture « carte du ciel » pour les autres, nos deux
+    enfants pour nous. <b>⚠️ Ce motif contient du texte</b> (coordonnées + dates) → faites d'abord
+    le tour de confirmation ci-dessous, puis générez. Coordonnées approximatives, à vérifier.
+  </p>
+
+  <div class="brief">
+    <div class="bar"><b>Étape 1 — Tour de confirmation du texte (obligatoire)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Confirm this exact text layout before generating, then proceed only when it is correct:
+Under the first constellation: "07.04.2023" and "HAMAL  02h07m  +23°28'"
+Under the second constellation: "13.03.2026" and "ALRESCHA  02h02m  +02°46'"
+Font: thin uppercase engraved serif, small, evenly spaced.
+Confirm the layout and the exact characters, then generate the image.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>Variant A — Carte du ciel fine-line (le livrable)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a delicate minimalist fine-line tattoo design of two star constellations side by side, drawn as a small celestial map, as a matching couple tattoo. On the left, the Aries constellation; on the right, the Pisces constellation. Each star is a small dot, the brightest star of each slightly larger, connected by thin clean lines into the constellation shape. A single very thin dashed line links the two constellations together, as if they share one sky. Tiny engraved labels in a thin uppercase serif font sit beneath each: under the left "07.04.2023" and "HAMAL  02h07m  +23°28'", under the right "13.03.2026" and "ALRESCHA  02h02m  +02°46'".
+Centered, balanced, elegant, isolated on a plain warm parchment background.
+Style: modern fine-line and subtle dotwork tattoo, crisp thin black linework, tiny stippled stars, airy negative space, refined and intimate, suitable as a tattoo stencil reference. No color.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>Variant B — Version céleste aquarelle (artistique)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Create an elegant celestial tattoo illustration of two constellations sharing one night sky: the Aries constellation on the left, the Pisces constellation on the right, each drawn with fine white star points and thin connecting lines, joined by a single delicate thread of light. Behind the left constellation, a soft warm amber nebula wash; behind the right, a soft aquamarine and deep-teal nebula wash, blending gently in the middle. Tiny engraved labels in a thin serif font beneath each: left "07.04.2023" and "HAMAL  02h07m  +23°28'", right "13.03.2026" and "ALRESCHA  02h02m  +02°46'".
+Centered, intimate, dreamy. Style: watercolor tattoo aesthetic with fine-line star maps over soft gradient washes, glowing stars, subtle grain, refined and emotional. Warm fire palette versus cool water palette, low contrast, gentle.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>Variant C — Stencil dotwork noir (pour le tatoueur)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a clean black-ink dotwork tattoo stencil of two constellations side by side on a plain white background: Aries on the left, Pisces on the right. Stars as solid black dots, brightest star of each slightly larger, joined by thin precise straight lines into each constellation; a single thin dashed line connects the two. Beneath each, small engraved uppercase text in a thin serif font: left "07.04.2023" and "HAMAL 02h07m +23°28'", right "13.03.2026" and "ALRESCHA 02h02m +02°46'".
+Pure black on white, no shading, no color, crisp uniform line weight, high contrast, centered and balanced, clean stencil suitable for transferring onto skin.</pre>
+  </div>
+
+  <!-- RENDUS NANO BANANA — TOTEMS FLEURIS -->
+  <div class="section-title" style="margin-top:54px">
+    <h2>Rendus Nano Banana — Totems fleuris (C-1 &amp; C-2)</h2>
+    <span class="hint">version florale du thème C, format bras</span>
+  </div>
+  <p style="color:var(--muted);font-size:.92rem;margin:0 0 14px">
+    Esprit totem Feu/Eau adouci par les fleurs de naissance — 🌼 marguerite (fils, avril),
+    🌸 jonquille (fille, mars). Fine-line floral + touche anime 90s. Clin d'œil DBZ via les
+    boules de cristal (4★ fils / 7★ fille). Petit-moyen, ≥ 7 cm conseillé. Modèle <b>Pro</b>,
+    thinking activé, 2K→4K, ratio 1:1 (C-1) ou 3:4 (C-2).
+  </p>
+
+  <div class="brief">
+    <div class="bar"><b>C-1 · Variant A — Couronne yin-yang florale (couleur)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a delicate circular floral wreath tattoo shaped as a yin-yang symbol, designed as a matching couple tattoo, small-to-medium size for a forearm. One curved half of the circle is formed by daisies (marguerites) with thin leaves; the other curved half is formed by daffodils (jonquilles); their stems and petals follow the central S-curve so the two flower halves interlock into a perfect yin-yang circle. Two small round orange crystal orbs sit as the yin-yang dots, nestled among the petals: one orb holds four red stars, the other holds seven red stars.
+Centered, balanced, fully symmetrical, isolated on a plain warm parchment background. Style: fine-line and subtle dotwork tattoo with delicate botanical detail, thin clean black linework, airy negative space; the two crystal orbs rendered in a glossy 1990s anime cel style as the only strong color accent (bright orange with red stars). Elegant, feminine, intimate, suitable as a tattoo stencil reference.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>C-1 · Variant B — Stencil ligne noire</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a clean black-ink line-art tattoo stencil of a circular floral wreath shaped as a yin-yang symbol. One curved half is formed by daisies, the other half by daffodils, their stems following the central S-curve to interlock into a perfect yin-yang circle. Two small round orbs serve as the yin-yang dots, nestled in the petals: one engraved with four small stars, the other with seven small stars.
+Pure bold black outlines only, no color, no shading, no fill, crisp uniform line weight, high contrast on a plain white background, centered and fully symmetrical, clean and delicate, suitable for transferring onto skin.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>C-2 · Variant A — Deux fleurs-totems (couleur)</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Create an elegant vertical tattoo of two flower-totems with their stems crossing, designed for a forearm, small-to-medium size. On one side, a daffodil (jonquille) whose stem is gently coiled by a small serpentine Eastern water dragon with whiskers and flowing fins, friendly and graceful. On the other side, a daisy (marguerite) with two small spiraling ram horns emerging at its base and a few petals shaped like soft gentle flames. The two stems cross in the middle, tied with a thin ribbon.
+Centered, vertical composition, isolated on a plain warm parchment background. Style: fine-line botanical tattoo with a delicate 1990s anime creature-design touch, thin clean black linework, subtle dotwork shading, the dragon and ram softly stylized and friendly; light color accents only — aquamarine on the water dragon, warm amber on the flame petals. Elegant, intimate, refined.</pre>
+  </div>
+
+  <div class="brief" style="margin-top:18px">
+    <div class="bar"><b>C-2 · Variant B — Stencil ligne noire</b>
+      <button class="copybtn" onclick="copyPre(this)">Copier</button></div>
+    <pre>Generate a clean black-ink line-art tattoo stencil of two flower-totems with crossing stems, vertical composition. One side: a daffodil whose stem is coiled by a small serpentine water dragon with whiskers and fins. Other side: a daisy with two small spiraling ram horns at its base and a few flame-shaped petals. The two stems cross in the middle, tied with a thin ribbon.
+Pure bold black outlines only, no color, no shading, no fill, crisp uniform line weight, high contrast on a plain white background, centered, clean and delicate, suitable for transferring onto skin.</pre>
+  </div>
+
+  <footer>
+    <div class="dates">07.04.2023 · ♈ &nbsp;&nbsp;—&nbsp;&nbsp; ♓ · 13.03.2026</div>
+    <div>Page privée, pour en discuter à deux. Fait avec <span class="heart">♥</span>.</div>
+  </footer>
+
+</div>
+
+<script>
+function copyBrief(){
+  var t=document.getElementById('briefText').innerText;
+  var done=function(){var b=document.querySelector('.copybtn');b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier';},1800);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+function copyPre(btn){
+  var t=btn.closest('.brief').querySelector('pre').innerText;
+  var done=function(){btn.textContent='Copié ✓';setTimeout(function(){btn.textContent='Copier';},1800);};
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}
+}
+</script>
+</body>
+</html>
